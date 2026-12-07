@@ -2176,6 +2176,8 @@ function shownTheme() {
   var sc = st().screen || {};
   return sc.mode === 'challenges' && sc.param && themes().some(function (t) { return t.id === sc.param; }) ? sc.param : '';
 }
+// من دخل فعلًا من جواله (اختار اسمه أو كتبه)، لا كل الأسماء المسجلة مسبقًا
+function joinedList() { return S.participants.filter(function (p) { return p.joined; }); }
 // البند المعروض على الشاشة في فقرة تقييم التحديات (التقييم بندًا بندًا مع العرض)
 function gutShownTheme() {
   var sc = st().screen || {};
@@ -2963,6 +2965,7 @@ function participantHTML() {
   var p = meP();
   var html = pHeader(p);
   if (!p) return html + '<main class="p-main">' + joinHTML() + '</main>';
+  if (!p.joined && !fetching) setTimeout(markJoined, 0); // من دخل قبل هذا التحديث يُسجَّل تلقائيًا
   if (!gOf(p)) return html + '<main class="p-main">' + noGroupHTML(p) + '</main>';
   html += pTimerBar();
   followScreen();
@@ -3029,8 +3032,16 @@ A.joinAs = function (el) {
   me.pid = el.getAttribute('data-id');
   storageSet('natqen_pid', me.pid);
   ui.page = 'home';
+  markJoined();
   render();
 };
+// يُسجَّل دخول المشارك فعلًا (الأسماء مسجلة مسبقًا، فشاشة التسجيل تعرض من دخل من جواله فقط)
+function markJoined() {
+  var p = meP();
+  if (!p || p.joined || ui.joinMarked === p.id) return;
+  ui.joinMarked = p.id;
+  write({ op: 'update', col: 'participants', id: p.id, patch: { joined: Date.now() } }).catch(function () { ui.joinMarked = ''; });
+}
 A.joinNew = function () {
   var name = val('join-name');
   if (name.length < 2) { toast('اكتب اسمك أولًا', 'warn'); return; }
@@ -3040,7 +3051,7 @@ A.joinNew = function () {
   me.pid = id;
   storageSet('natqen_pid', id);
   setVal('join-name', '');
-  write({ op: 'add', col: 'participants', obj: { id: id, name: name, group: '' } });
+  write({ op: 'add', col: 'participants', obj: { id: id, name: name, group: '', joined: Date.now() } });
 };
 
 // المجموعات يحددها مسؤول الورشة من لوحة التحكم، والمشارك لا يغيّرها
@@ -3854,12 +3865,12 @@ function scrFoot() {
   var ag = currentAgenda();
   return '<footer class="scr-foot"><span>' + (ag.item ? '<b>الآن</b> ' + esc(ag.item.title) : '') + '</span>' +
     '<span>' + (ag.next ? '<b>التالي</b> ' + esc(ag.next.title) : '') + '</span>' +
-    '<span class="ppl">' + cnt(S.participants.length, 'person') + '</span></footer>';
+    '<span class="ppl">' + cnt(joinedList().length, 'person') + '</span></footer>';
 }
 
 function scrWelcome() {
   var url = joinUrl(), qr = joinQr();
-  var people = S.participants.slice().sort(byTs);
+  var people = joinedList().sort(function (a, b) { return (a.joined || 0) - (b.joined || 0); });
   var h = '<div class="wel"><div class="wel-l">' + mark({ cls: 'mk-anim wel-mark', dark: true }) +
     '<h1>' + esc(st().title || 'نُتقن الأثر') + '</h1><p class="tagline">' + esc(st().tagline || '') + '</p>' +
     '<p class="goal">' + esc(st().goal || '') + '</p></div>' +
@@ -3910,7 +3921,7 @@ function scrLogo() {
 function scrWords() {
   var list = wordFreq().slice(0, 60);
   return '<div class="scr-words"><p class="prompt">' + esc(st().wordsPrompt || 'بكلمة واحدة: ما الأثر الذي تتمناه لمتقن في 2027؟') + '</p>' +
-    cloudHTML(list, 'big') + '<p class="count">' + cnt(S.words.length, 'word') + ' من ' + cnt(S.participants.length, 'person') + '</p></div>';
+    cloudHTML(list, 'big') + '<p class="count">' + cnt(S.words.length, 'word') + ' من ' + cnt(joinedList().length, 'person') + '</p></div>';
 }
 
 // التحديات: كل البنود معًا، أو بند واحد بخط كبير في فقرة عرضه وإضافة تحدياته
@@ -4093,7 +4104,7 @@ function scrSummary() {
   var picks = [];
   groups().forEach(function (g) { pickedOf(g.id).forEach(function (c) { picks.push({ g: g, c: c }); }); });
   var stats = [
-    [S.participants.length, 'person'], [visibleChallenges().length, 'ch'], [S.challenges.filter(function (c) { return c.isNew; }).length, 'newch'],
+    [joinedList().length, 'person'], [visibleChallenges().length, 'ch'], [S.challenges.filter(function (c) { return c.isNew; }).length, 'newch'],
     [visibleChallenges().filter(function (c) { return sortOf(c) === 'direct'; }).length, 'direct'], [S.solutions.length, 'sol'], [S.gm.length, 'للمدير العام']
   ].map(function (x) { return [x[0], NOUNS[x[1]] ? cntW(x[0], x[1]) : x[1]]; });
   var h = '<div class="sum-stats">' + stats.map(function (x) { return '<div><b>' + x[0] + '</b><span>' + x[1] + '</span></div>'; }).join('') + '</div>';
