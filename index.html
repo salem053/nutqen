@@ -789,6 +789,60 @@ body.is-local .a-head { border-bottom: 3px solid #f1c46a; }
 .pc-t small { color: var(--muted); font-size: .74rem; }
 .pick-col .btn { flex: none; }
 
+/* ===== تعديلات يوم الورشة: البند المثبّت، الفرز الجماعي، نوافذ الشاشة، شريحة العنوان ===== */
+.locked-theme { margin: 0 0 .4rem; padding: .55rem .8rem; border-radius: 10px; background: var(--cream-2); color: var(--teal); }
+.mini-list { list-style: none; margin: .5rem 0 0; padding: 0; font-size: .86rem; }
+.mini-list li { padding: .3rem 0; border-bottom: 1px solid var(--cream-2); }
+.tab small { opacity: .7; font-size: .72em; }
+.ch textarea { width: 100%; margin: .5rem 0; }
+
+.ch-one { flex: 1; min-height: 0; display: flex; flex-direction: column; background: rgba(245, 241, 230, .05); border: 1px solid rgba(245, 241, 230, .1); border-radius: 1em; padding: 1em 1.4em; }
+.ch-one header { display: flex; align-items: center; gap: .7em; padding-bottom: .5em; margin-bottom: .5em; border-bottom: 1px solid rgba(245, 241, 230, .14); }
+.ch-one header b { font-size: 1.6em; }
+.ch-one header .cnt { background: var(--green); color: var(--teal-950); border-radius: 999px; padding: 0 .7em; font-weight: 700; }
+.ch-one header small { color: var(--green); }
+.ch-one ul { list-style: none; margin: 0; padding: 0; flex: 1; min-height: 0; overflow: hidden; font-size: 1.05em; }
+.ch-one ul.two { column-count: 2; column-gap: 2em; font-size: .95em; }
+.ch-one li { padding: .4em 0; border-bottom: 1px solid rgba(245, 241, 230, .07); line-height: 1.4; break-inside: avoid; }
+.ch-one li .code { margin-inline-end: .5em; }
+.ch-one li.new { color: var(--green); }
+.ch-one-how { margin: .5em 0 0; color: var(--green); display: flex; align-items: center; gap: .4em; font-size: .95em; }
+.ch-one-how .ic { width: 1.2em; height: 1.2em; }
+
+.sdec { list-style: none; margin: 0; padding: 0; overflow: hidden; }
+.sdec li { display: flex; align-items: center; gap: .5em; padding: .32em .3em; border-bottom: 1px solid rgba(245, 241, 230, .06); font-size: .86em; }
+.sdec .tt { flex: 1; min-width: 0; line-height: 1.3; }
+.sdec .tt { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
+.sdec .dsol { display: block; color: #cfe8dc; opacity: .85; font-size: .85em; margin-top: .15em; }
+.sdec .sv { flex: none; font-variant-numeric: tabular-nums; opacity: .8; font-size: .9em; }
+.sdec li.d-ideas { background: rgba(75, 185, 117, .16); border-radius: .5em; }
+.sdec li.d-ideas .tt { font-weight: 600; }
+.sdec li.none .tt { opacity: .75; }
+.scr .sort-tag { font-size: .7em; }
+.scr .sort-tag.s-direct { background: var(--cream); color: var(--teal); }
+.cols.dense .sdec li { padding: .2em .3em; font-size: .78em; }
+.cols.single .sdec li { font-size: 1.1em; padding: .5em .4em; }
+
+.scr-ovbtn { position: absolute; left: 1.2em; bottom: 2.6em; z-index: 25; display: inline-flex; align-items: center; gap: .45em; border: 1px solid rgba(245, 241, 230, .25);
+  background: rgba(2, 40, 38, .75); color: var(--cream); border-radius: 999px; padding: .4em 1em; font: inherit; font-size: .8em; cursor: pointer; opacity: .55; transition: opacity .2s; }
+.scr-ovbtn:hover, .scr-ovbtn.on { opacity: 1; }
+.scr-ovbtn .ic { width: 1.2em; height: 1.2em; }
+.scr-ov { position: absolute; inset: 0; z-index: 22; background: #022b29; display: flex; padding: 2.2em 2.4em 4em; animation: fadeUp .25s ease both; cursor: pointer; }
+.scr-ov-in { flex: 1; min-height: 0; display: flex; flex-direction: column; cursor: default; }
+.scr-ov-in h2 { margin: 0 0 .6em; font-size: 1.6em; color: var(--green); }
+.scr-ov-in table { width: 100%; border-collapse: separate; border-spacing: .4em; table-layout: fixed; }
+.scr-ov-in thead th { color: var(--green); font-weight: 700; font-size: 1.1em; }
+.scr-ov-in thead th:first-child { width: 21%; }
+.scr-ov-in tbody th { text-align: start; vertical-align: top; background: rgba(75, 185, 117, .14); border-radius: .7em; padding: .7em .9em; font-weight: 400; }
+.scr-ov-in tbody th b { display: block; font-size: 1.1em; }
+.scr-ov-in tbody th small { display: block; opacity: .7; font-size: .76em; margin-top: .3em; line-height: 1.5; }
+.scr-ov-in td { background: rgba(245, 241, 230, .06); border-radius: .7em; padding: .7em; font-size: .95em; line-height: 1.5; vertical-align: top; }
+.scr-ov-in .prm-grid { font-size: 1.1em; }
+
+.title-s { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 8vw; gap: 1em; }
+.title-s .title-mark { width: 9em; height: 9em; }
+.title-s h1 { font-size: 4em; margin: 0; line-height: 1.2; }
+
 </style>
 </head>
 <body>
@@ -806,13 +860,13 @@ window.NATQEN_SEED = {
     goal: 'أن نخرج بحلول عملية واضحة تتولاها كل إدارة، فنقترب أكثر من مستفيدينا، ونطوّر منتجاتنا، ونعمّق شراكاتنا.',
     joinUrl: '',
     themes: [
-      { id: 'ben', name: 'المستفيدون', owner: 'نضال باوافي', prefix: 'ب',
+      { id: 'ben', name: 'المستفيدون', owner: '', prefix: 'ب',
         def: 'الشباب من 16 إلى 28 سنة الذين نصمم لهم برامجنا، ونصل إليهم عن طريق شركائنا.' },
-      { id: 'prod', name: 'المنتجات', owner: 'رامي بن عمر', prefix: 'ن',
+      { id: 'prod', name: 'المنتجات', owner: '', prefix: 'ن',
         def: 'الملتقيات والبرامج والورش والمقاييس والخدمات الرقمية وغير الرقمية التي نقدمها، وكل ما يجعله جاهزًا للتنفيذ: وثيقته، وملفاته، وأدواته، ومراحل بنائه حتى يُسلَّم للتشغيل.' },
-      { id: 'pent', name: 'الشركاء: الكيانات', owner: 'هلال قاسم', prefix: 'ش',
+      { id: 'pent', name: 'الشركاء: الكيانات', owner: '', prefix: 'ش',
         def: 'الكيانات النظامية العاملة مع الشباب في الفئة العمرية من 15 إلى 28 سنة، من مؤسسات تعليمية ومجتمعية، والتي نصّت عليها استراتيجية متقن، مثل الجامعات والكليات التقنية والجمعيات الشبابية.' },
-      { id: 'pind', name: 'الشركاء: الأفراد', owner: 'هلال قاسم', prefix: 'ف',
+      { id: 'pind', name: 'الشركاء: الأفراد', owner: '', prefix: 'ف',
         def: 'كل من لديه خبرة واهتمام بالعمل الشبابي، ويتبنى رسالة شخصية تتوافق مع رسالة متقن، ويقدر على إيصال صورة ذهنية تعبّر عن متقن لدى مختلف أصحاب المصلحة، ومعتمد في تقديم خدمة أو أكثر: التيسير، أو الكوتشينج، أو الإرشاد المهني، أو تنسيق البرامج.' }
     ],
     /* ثلاث مجموعات ثابتة طوال اليوم يحددها مسؤول الورشة (group)، وgroup2 توزيع بديل لا يُعتمد إلا من لوحة التحكم */
@@ -832,7 +886,7 @@ window.NATQEN_SEED = {
       { from: '15:00', to: '15:15', title: 'استراحة', sub: 'ربع ساعة' },
       { from: '15:15', to: '16:00', title: 'عرض ورشة التخطيط مع الشركاء لعام 2027م', sub: '' }
     ],
-    open: { words: true, challenges: true, addChallenge: false, gut: false, sort: false, quiz: false, ideas: false, solutions: false, scoring: false, market: false, bank: false },
+    open: { words: true, challenges: true, addChallenge: false, gut: false, sort: false, direct: false, quiz: false, ideas: false, solutions: false, scoring: false, market: false, bank: false },
     current: 'words',
     screen: { mode: 'day', param: '' },
     timer: { label: '', durationMs: 0, endAt: 0, remaining: 0, running: false },
@@ -840,8 +894,9 @@ window.NATQEN_SEED = {
     agendaIndex: 0,
     gutMode: 'multiply',
     weights: { g: 40, t: 35, c: 25 },
-    gutScope: 'group',
-    scoreScope: 'group',
+    /* التقييم فردي لكل البنود، وتقييم الحلول فردي لكل الحلول */
+    gutScope: 'all',
+    scoreScope: 'all',
     maxPicks: 3,
     maxWords: 3,
     showQr: false,
@@ -882,20 +937,23 @@ window.NATQEN_SEED = {
       { time: '11:45', title: 'الرحلة كاملة', who: 'عبدالرحمن', mode: 'عرض', acts: [], act: '', screen: 'journey', dur: 3 },
       { time: '11:48', title: 'تعريفات المواضيع', who: 'عبدالرحمن', mode: 'عرض', acts: [], act: '', screen: 'defs', dur: 5 },
       { time: '11:53', title: 'توزيع المجموعات', who: 'عبدالرحمن', mode: 'عرض', acts: [], act: '', screen: 'groups', dur: 2 },
-      { time: '11:55', title: 'عرض قائمة التحديات', who: 'عبدالرحمن', mode: 'عرض', acts: ['challenges'], act: 'challenges', screen: 'challenges', dur: 5 },
-      { time: '12:00', title: 'إضافة التحديات', who: '', mode: 'فردي · منصة', acts: ['challenges', 'addChallenge'], act: 'addChallenge', screen: 'challenges', dur: 10 },
+      { time: '11:55', title: 'تحديات المستفيدين: عرضها وإضافتها', who: '', mode: 'فردي · منصة', acts: ['challenges', 'addChallenge'], act: 'addChallenge', screen: 'challenges', param: 'ben', dur: 4 },
+      { time: '11:59', title: 'تحديات المنتجات: عرضها وإضافتها', who: '', mode: 'فردي · منصة', acts: ['challenges', 'addChallenge'], act: 'addChallenge', screen: 'challenges', param: 'prod', dur: 4 },
+      { time: '12:03', title: 'تحديات الشركاء الكيانات: عرضها وإضافتها', who: '', mode: 'فردي · منصة', acts: ['challenges', 'addChallenge'], act: 'addChallenge', screen: 'challenges', param: 'pent', dur: 4 },
+      { time: '12:07', title: 'تحديات الشركاء الأفراد: عرضها وإضافتها', who: '', mode: 'فردي · منصة', acts: ['challenges', 'addChallenge'], act: 'addChallenge', screen: 'challenges', param: 'pind', dur: 3 },
       { time: '12:10', title: 'شرح مصفوفة تقييم التحديات', who: 'عبدالرحمن', mode: 'عرض', acts: ['challenges'], act: '', screen: 'method', param: 'gutx', dur: 3 },
       { time: '12:13', title: 'مصفوفة تقييم التحديات', who: 'عبدالرحمن', mode: 'عرض', acts: ['challenges'], act: '', screen: 'method', param: 'gut', dur: 2 },
       { time: '12:15', title: 'تقييم التحديات', who: '', mode: 'فردي · منصة', acts: ['gut'], act: 'gut', screen: 'gut', dur: 15 },
-      { time: '12:30', title: 'فرز التحديات', who: '', mode: 'فردي · منصة', acts: ['gut', 'sort'], act: 'sort', screen: 'sort', dur: 15 },
-      { time: '12:45', title: 'مناقشة الفرز واختيار التحديات', who: '', mode: 'جماعي', acts: ['sort'], act: 'sort', screen: 'sort', dur: 15 },
+      { time: '12:30', title: 'فرز التحديات', who: '', mode: 'مجموعات · منصة', acts: ['gut', 'sort'], act: 'sort', screen: 'sort', dur: 15 },
+      { time: '12:45', title: 'مناقشة الفرز وكتابة الحلول المباشرة', who: '', mode: 'مجموعات · منصة', acts: ['sort', 'direct'], act: 'direct', screen: 'sort', dur: 15 },
       { time: '13:00', title: 'استراحة: صلاة الظهر وقهوة', who: '', mode: 'استراحة', acts: [], act: '', screen: 'break', dur: 30 },
-      { time: '13:30', title: 'شرح آلية وضع الحلول', who: 'عبدالرحمن', mode: 'عرض', acts: [], act: '', screen: 'prompts', dur: 5 },
+      { time: '13:30', title: 'شرح آلية وضع الحلول', who: 'عبدالرحمن', mode: 'عرض', acts: [], act: '', screen: 'title', dur: 2 },
+      { time: '13:32', title: 'أسئلة توليد الأفكار', who: 'عبدالرحمن', mode: 'عرض', acts: [], act: '', screen: 'prompts', dur: 3 },
       { time: '13:35', title: 'جولة الأفكار 1', who: '', mode: 'فردي · مجموعات · ورقي', acts: [], act: '', screen: 'round', param: '1', dur: 10 },
       { time: '13:45', title: 'جولة الأفكار 2', who: '', mode: 'فردي · مجموعات · ورقي', acts: [], act: '', screen: 'round', param: '2', dur: 10 },
       { time: '13:55', title: 'جولة الأفكار 3', who: '', mode: 'فردي · مجموعات · ورقي', acts: [], act: '', screen: 'round', param: '3', dur: 10 },
       { time: '14:05', title: 'فرز وتجميع الأفكار', who: '', mode: 'مجموعات · ورقي', acts: [], act: '', screen: 'timer', dur: 15 },
-      { time: '14:20', title: 'إضافة الأفكار للتقييم', who: '', mode: 'مجموعات · منصة', acts: ['solutions'], act: 'solutions', screen: 'solutions', dur: 10 },
+      { time: '14:20', title: 'إضافة الحلول للتقييم', who: '', mode: 'مجموعات · منصة', acts: ['solutions'], act: 'solutions', screen: 'solutions', dur: 10 },
       { time: '14:30', title: 'شرح آلية ومنهجية التقييم', who: 'عبدالرحمن', mode: 'عرض', acts: ['solutions'], act: '', screen: 'method', param: 'sol', dur: 5 },
       { time: '14:35', title: 'تقييم الحلول', who: '', mode: 'فردي · منصة', acts: ['scoring'], act: 'scoring', screen: 'scores', dur: 10 },
       { time: '14:45', title: 'مناقشة الحلول', who: '', mode: 'جماعي', acts: ['solutions'], act: 'solutions', screen: 'scores', dur: 10 },
@@ -1743,17 +1801,18 @@ var COLS = ['participants', 'words', 'challenges', 'gut', 'questions', 'answers'
 var ACTS = {
   words: { name: 'سحابة الكلمات', desc: 'بكلمة واحدة: ما الأثر الذي تتمناه لمتقن في 2027؟', icon: 'cloud' },
   challenges: { name: 'التحديات', desc: 'تصفّح تحديات البنود', icon: 'list' },
-  addChallenge: { name: 'أكمل الصورة', desc: 'أضف تحديًا ناقصًا بصيغة «كيف...؟»', icon: 'plus' },
+  addChallenge: { name: 'إضافة التحديات', desc: 'أضف تحديًا ناقصًا في البند المعروض', icon: 'plus' },
   quiz: { name: 'متقن بالأرقام', desc: 'مسابقة سريعة: الأدق والأسرع يتصدر', icon: 'bolt' },
-  gut: { name: 'تقييم التحديات', desc: 'قيّم تحديات بند مجموعتك بثلاثة معايير', icon: 'sliders' },
-  sort: { name: 'فرز التحديات', desc: 'هل هو تحدٍّ فعلًا؟ وهل حله واضح ومباشر؟', icon: 'filter' },
+  gut: { name: 'تقييم التحديات', desc: 'قيّم تحديات كل البنود بثلاثة معايير', icon: 'sliders' },
+  sort: { name: 'فرز التحديات', desc: 'مع مجموعتك: للعصف أم حل مباشر؟', icon: 'filter' },
+  direct: { name: 'الحلول المباشرة', desc: 'اكتبوا حل كل تحدٍّ اخترتموه حلًّا مباشرًا', icon: 'edit' },
   ideas: { name: 'الأفكار', desc: 'سجّل أفكار مجموعتك وطوّرها وافرزها', icon: 'bulb' },
-  solutions: { name: 'الحلول', desc: 'من 3 إلى 5 حلول نهائية، وما يُرفع للمدير العام', icon: 'check' },
-  scoring: { name: 'تقييم الحلول', desc: 'قيّم حلول مجموعتك بالمعايير الخمسة', icon: 'star' },
+  solutions: { name: 'الحلول', desc: 'اكتبوا حلول مجموعتكم لكل تحدٍّ', icon: 'check' },
+  scoring: { name: 'تقييم الحلول', desc: 'قيّم كل الحلول بالمعايير الخمسة', icon: 'star' },
   market: { name: 'سوق الحلول', desc: 'استثمر نقاطك في حلول المجموعات الأخرى', icon: 'coins' },
   bank: { name: 'بنك الأفكار', desc: 'فكرة لتحدٍّ آخر؟ دوّنها هنا', icon: 'inbox' }
 };
-var ACT_ORDER = ['words', 'challenges', 'addChallenge', 'quiz', 'gut', 'sort', 'ideas', 'solutions', 'scoring', 'market', 'bank'];
+var ACT_ORDER = ['words', 'challenges', 'addChallenge', 'quiz', 'gut', 'sort', 'direct', 'ideas', 'solutions', 'scoring', 'market', 'bank'];
 
 var GUT = [
   { k: 'g', name: 'الخطورة', q: 'على كم مؤشر من مؤشرات أداء متقن يؤثر هذا التحدي؟',
@@ -1775,13 +1834,15 @@ var SOL = [
 ];
 
 var SCREEN_MODES = [
-  ['welcome', 'الترحيب والانضمام'], ['day', 'برنامج اليوم'], ['logo', 'الشعار (للكلمة)'], ['goal', 'الفكرة والهدف'], ['journey', 'الرحلة كاملة'],
+  ['welcome', 'الترحيب والانضمام'], ['day', 'برنامج اليوم'], ['title', 'شريحة عنوان'], ['logo', 'الشعار (للكلمة)'], ['goal', 'الفكرة والهدف'], ['journey', 'الرحلة كاملة'],
   ['defs', 'تعريفات المواضيع'], ['groups', 'توزيع المجموعات'], ['timer', 'المؤقت'], ['break', 'الاستراحة'], ['words', 'سحابة الكلمات'], ['challenges', 'التحديات'],
   ['method', 'آلية التقييم'], ['gut', 'نتائج تقييم التحديات'], ['sort', 'نتائج الفرز'], ['prompts', 'أسئلة توليد الأفكار'], ['round', 'جولة الأفكار'],
   ['quiz', 'المسابقة'], ['ideas', 'الأفكار مباشرة'], ['solutions', 'الحلول'], ['scores', 'نتائج تقييم الحلول'], ['market', 'سوق الحلول'],
   ['gm', 'ما يُرفع للمدير العام'], ['summary', 'الحصاد والختام']
 ];
+// خيار «ليس تحديًا» أُلغي من الفرز، ويبقى اسمه هنا لقراءة أي بيانات قديمة فقط
 var SORT = { ideas: 'للعصف', direct: 'حل مباشر', drop: 'ليس تحديًا' };
+var SORT_OPTS = ['ideas', 'direct'];
 
 var BAND = { high: 'عالية', mid: 'متوسطة', low: 'منخفضة', none: 'لم تُقيَّم' };
 
@@ -2061,6 +2122,14 @@ function sortOf(c, votes) {
   if (c.sort === 'direct' || c.sort === 'drop') return c.sort;
   var t = voteTop((votes || sortVotes())[c.id]);
   return t === 'ideas' ? '' : t;
+}
+// الفرز جماعي: تقرر المجموعة لكل تحدٍّ من بنودها «للعصف» أو «حل مباشر»، ويُحفظ القرار في التحدي نفسه.
+// ما تختاره للعصف يصير تحديًا تعمل عليه في الحلول مباشرة (pick)، دون اعتماد من مسؤول الورشة
+function groupSort(c) { return c ? (c.pick ? 'ideas' : (c.sort === 'direct' ? 'direct' : '')) : ''; }
+// البند المعروض الآن على الشاشة في فقرة عرض التحديات وإضافتها (إن عُرض بند واحد)
+function shownTheme() {
+  var sc = st().screen || {};
+  return sc.mode === 'challenges' && sc.param && themes().some(function (t) { return t.id === sc.param; }) ? sc.param : '';
 }
 function themeDef(tid) { return themeById(tid).def || ''; }
 function prompts() { var p = st().prompts; return (Array.isArray(p) && p.length) ? p : (SEED.settings.prompts || []); }
@@ -2842,7 +2911,7 @@ function participantHTML() {
   var page = ui.page;
   if (page !== 'home' && !isOpen(page)) page = 'home';
   var body = ({
-    words: pWords, challenges: pChallenges, addChallenge: pAddChallenge, gut: pGut, sort: pSort, quiz: pQuiz,
+    words: pWords, challenges: pChallenges, addChallenge: pAddChallenge, gut: pGut, sort: pSort, direct: pDirect, quiz: pQuiz,
     ideas: pIdeas, solutions: pSolutions, scoring: pScoring, market: pMarket, bank: pBank
   }[page] || pHome)(p);
   return html + '<main class="p-main">' + body + '</main>';
@@ -2933,7 +3002,8 @@ function actStatus(act, p) {
     var scope = gutScopeFor(gOf(p)), done = S.gut.filter(function (r) { return r.pid === p.id && r.g && r.t && r.c && scope.some(function (c) { return c.id === r.cid; }); }).length;
     return done + '/' + scope.length;
   }
-  if (act === 'sort') { var ss = sortScope(p); return ss.filter(function (c) { return mySort(c.id); }).length + '/' + ss.length; }
+  if (act === 'sort') { var ss = sortScope(p); return ss.filter(function (c) { return groupSort(c); }).length + '/' + ss.length; }
+  if (act === 'direct') { var dl = directScope(p); return dl.length ? dl.filter(function (c) { return c.direct; }).length + '/' + dl.length : ''; }
   if (act === 'quiz') { var b = quizBoard().find(function (x) { return x.pid === p.id; }); return cnt(b ? b.points : 0, 'point'); }
   if (act === 'ideas') return cnt(S.ideas.filter(function (i) { return i.group === gOf(p) && i.source !== 'bank'; }).length, 'idea');
   if (act === 'solutions') return cnt(S.solutions.filter(function (x) { return x.group === gOf(p); }).length, 'sol');
@@ -3043,7 +3113,7 @@ function challengeCard(c, extra) {
 }
 
 function pChallenges(p) {
-  var t = ui.theme || groupThemes(gOf(p))[0] || (themes()[0] || {}).id;
+  var t = ui.theme || shownTheme() || groupThemes(gOf(p))[0] || (themes()[0] || {}).id;
   var th = themeById(t), list = challengesOfTheme(t);
   var h = pageHead('التحديات', 'تحديات البنود كما جمعناها قبل الورشة، ومعها ما أضافه الفريق اليوم');
   h += themeTabs(t, 'pickTheme');
@@ -3056,16 +3126,27 @@ A.pickTheme = function (el) { ui.theme = el.getAttribute('data-t'); render(); };
 
 /* ---------- أكمل الصورة ---------- */
 
+// إضافة التحديات مفتوحة للجميع: البند والعنوان فقط. وفي فقرة عرض بند واحد على الشاشة يُثبَّت البند المعروض
 function pAddChallenge(p) {
   var mine = S.challenges.filter(function (c) { return c.by === p.id; }).sort(byTs);
-  var def = ui.addTheme || groupThemes(gOf(p))[0] || (themes()[0] || {}).id;
-  var h = pageHead('أكمل الصورة', 'تحدٍّ ناقص في أي بند؟ اكتبه بصيغة سؤال يبدأ بـ«كيف»');
-  h += '<section class="card form"><label>البند</label><select id="nc-theme" data-keep data-ch="ncTheme">';
-  themes().forEach(function (t) { h += '<option value="' + esc(t.id) + '"' + (t.id === def ? ' selected' : '') + '>' + esc(t.name) + '</option>'; });
-  h += '</select><label>عنوان التحدي</label><input id="nc-title" data-keep maxlength="80" placeholder="مثال: ضعف التواصل بعد البرنامج">' +
-    '<label>سؤال الحل</label><input id="nc-q" data-keep maxlength="160" placeholder="كيف…؟">' +
-    '<label>وصف مختصر (اختياري)</label><textarea id="nc-st" data-keep rows="2" maxlength="300" placeholder="ما الذي يحدث، وما أثره؟"></textarea>' +
+  var lock = shownTheme();
+  var def = lock || ui.addTheme || groupThemes(gOf(p))[0] || (themes()[0] || {}).id;
+  var h = pageHead('إضافة التحديات', lock ? 'تحدٍّ ناقص في بند ' + themeById(lock).name + '؟ اكتب عنوانه' : 'تحدٍّ ناقص؟ اختر بنده واكتب عنوانه');
+  h += '<section class="card form"><label>البند</label>';
+  if (lock) {
+    h += '<p class="locked-theme"><b>' + esc(themeById(lock).name) + '</b></p><input type="hidden" id="nc-theme" value="' + esc(lock) + '">';
+  } else {
+    h += '<select id="nc-theme" data-keep data-ch="ncTheme">';
+    themes().forEach(function (t) { h += '<option value="' + esc(t.id) + '"' + (t.id === def ? ' selected' : '') + '>' + esc(t.name) + '</option>'; });
+    h += '</select>';
+  }
+  h += '<label>عنوان التحدي</label><input id="nc-title" data-keep data-enter="addChallenge" maxlength="80" placeholder="مثال: ضعف التواصل بعد البرنامج">' +
     '<button class="btn wide" data-a="addChallenge">إضافة التحدي</button><small class="muted">أضف ما تشاء من التحديات، واحدًا بعد الآخر</small></section>';
+  var cur = challengesOfTheme(def);
+  if (lock && cur.length) {
+    h += '<details class="card" id="cur-ch-d"><summary>تحديات هذا البند (' + cur.length + ')</summary><ul class="mini-list">' +
+      cur.map(function (c) { return '<li><span class="code">' + esc(c.code || '') + '</span> ' + esc(c.title) + '</li>'; }).join('') + '</ul></details>';
+  }
   if (mine.length) {
     h += '<h4 class="sec">ما أضفته</h4>';
     mine.forEach(function (c) {
@@ -3085,10 +3166,11 @@ function nextCode(tid) {
   return prefix + (maxN + 1);
 }
 A.addChallenge = function () {
-  var tid = val('nc-theme'), title = val('nc-title'), q = val('nc-q'), stt = val('nc-st');
-  if (!title && !q) { toast('اكتب عنوان التحدي أو سؤاله', 'warn'); return; }
-  setVal('nc-title', ''); setVal('nc-q', ''); setVal('nc-st', '');
-  write({ op: 'add', col: 'challenges', obj: { code: nextCode(tid), theme: tid, title: title || q, question: q, statement: stt, isNew: true, by: me.pid, byName: pName(me.pid), order: 100 + S.challenges.length } });
+  var tid = val('nc-theme'), title = val('nc-title');
+  if (!tid) { toast('اختر البند', 'warn'); return; }
+  if (!title) { toast('اكتب عنوان التحدي', 'warn'); return; }
+  setVal('nc-title', '');
+  write({ op: 'add', col: 'challenges', obj: { code: nextCode(tid), theme: tid, title: title, question: '', statement: '', isNew: true, by: me.pid, byName: pName(me.pid), order: 100 + S.challenges.length } });
   toast('أُضيف التحدي، شكرًا');
 };
 A.delChallenge = function (el) {
@@ -3114,10 +3196,21 @@ function ratingRow(prefix, crit, value, maxV, extraAttrs) {
 }
 
 function pGut(p) {
-  var scope = gutScopeFor(gOf(p));
-  var done = scope.filter(function (c) { return myGut(c.id).saved; }).length;
-  var h = pageHead('ترتيب الأولويات', 'لكل تحدٍّ ثلاثة معايير، اختر من 1 إلى 5');
-  h += '<div class="progress"><span>قيّمت ' + done + ' من ' + scope.length + '</span>' + bar(scope.length ? done / scope.length : 0) + '</div>';
+  var all = gutScopeFor(gOf(p));
+  var done = all.filter(function (c) { return myGut(c.id).saved; }).length;
+  var h = pageHead('تقييم التحديات', 'تقييم فردي لكل تحدٍّ بثلاثة معايير، من 1 إلى 5');
+  h += '<div class="progress"><span>قيّمت ' + done + ' من ' + all.length + '</span>' + bar(all.length ? done / all.length : 0) + '</div>';
+  // عند تقييم كل البنود: تبويب لكل بند، وعليه عدد ما قيّمته منه
+  var tids = themes().map(function (t) { return t.id; }).filter(function (id) { return all.some(function (c) { return c.theme === id; }); });
+  var scope = all;
+  if (tids.length > 1) {
+    if (tids.indexOf(ui.gutTheme) < 0) ui.gutTheme = tids.find(function (id) { return all.some(function (c) { return c.theme === id && !myGut(c.id).saved; }); }) || tids[0];
+    h += '<div class="tabs">' + tids.map(function (id) {
+      var inT = all.filter(function (c) { return c.theme === id; }), d = inT.filter(function (c) { return myGut(c.id).saved; }).length;
+      return '<button class="tab' + (id === ui.gutTheme ? ' on' : '') + '" data-a="gutTab" data-t="' + esc(id) + '">' + esc(themeById(id).name) + ' <small>' + d + '/' + inT.length + '</small></button>';
+    }).join('') + '</div>';
+    scope = all.filter(function (c) { return c.theme === ui.gutTheme; });
+  }
   var kpis = st().kpis || [];
   if (kpis.length) {
     h += '<details class="card kpis" id="kpis-d"><summary>مؤشرات أداء متقن (للرجوع إليها في معيار الخطورة)</summary><ol>' +
@@ -3130,10 +3223,11 @@ function pGut(p) {
     h += '<article class="ch rate-card' + (m.saved ? ' saved' : '') + '"><header><span class="code">' + esc(c.code || '') + '</span><b>' + esc(c.title) + '</b>' +
       (m.saved ? '<span class="ok">' + icon('check') + '</span>' : '') + '</header>' + (c.question ? '<p class="q">' + esc(c.question) + '</p>' : '') + body + '</article>';
   });
-  if (!scope.length) h += emptyState('لا توجد تحديات في بند مجموعتك');
-  h += gutResultsForGroup(p);
+  if (!scope.length) h += emptyState('لا توجد تحديات في هذا البند');
+  h += gutResultsFor(tids.length > 1 ? [ui.gutTheme] : groupThemes(gOf(p)));
   return h;
 }
+A.gutTab = function (el) { ui.gutTheme = el.getAttribute('data-t'); render(); window.scrollTo(0, 0); };
 
 var gutSaveTimers = {};
 A.gutRate = function (el) {
@@ -3153,13 +3247,13 @@ A.gutRate = function (el) {
   }
 };
 
-function gutResultsForGroup(p) {
-  var scope = gutScopeFor(gOf(p)).filter(function (c) { return groupThemes(gOf(p)).indexOf(c.theme) >= 0; });
+function gutResultsFor(tids) {
+  var scope = challengesOfThemes(tids || []);
   if (!scope.length) return '';
   var stats = gutStats(), ranked = gutRank(scope, stats);
-  var h = '<section class="card results"><h3>ترتيب مجموعتك</h3><p class="muted">يتحدّث مع كل تقييم، ويُفرز في الفقرة التالية.</p><ol class="rank">';
+  var h = '<section class="card results"><h3>ترتيب ' + esc(tids.length === 1 ? 'بند ' + themeById(tids[0]).name : 'بنود مجموعتك') + '</h3><p class="muted">يتحدّث مع كل تقييم، ويُفرز في الفقرة التالية.</p><ol class="rank">';
   ranked.forEach(function (r) {
-    var frac = r.s ? r.s.score / r.s.max : 0, so = sortOf(r.c);
+    var frac = r.s ? r.s.score / r.s.max : 0, so = groupSort(r.c);
     h += '<li class="' + (so === 'ideas' ? 'picked' : '') + '"><div class="rk-h"><span class="code">' + esc(r.c.code || '') + '</span><b>' + esc(r.c.title) + '</b>' +
       (so ? '<span class="sort-tag s-' + so + '">' + SORT[so] + '</span>' : '') + '</div>' +
       '<div class="rk-b">' + bar(frac) + '<span class="score">' + (r.s ? num(r.s.score) : '–') + '</span>' + bandChip(r.s ? r.s.band : 'none') +
@@ -3173,32 +3267,63 @@ function gutResultsForGroup(p) {
 
 function sortScope(p) { return gutScopeFor(gOf(p)).filter(function (c) { return groupThemes(gOf(p)).indexOf(c.theme) >= 0; }); }
 
-// الفرز فردي: كل مشارك يختار لكل تحدٍّ، ثم تظهر النتائج على الشاشة، ويختار مسؤول الورشة التحديات التي تعمل عليها كل مجموعة
+// الفرز جماعي: المجموعة تقرر معًا لكل تحدٍّ من بنودها، مرتبة من الأعلى تقييمًا إلى الأقل.
+// ما تختاره «للعصف» يصير من تحدياتها في الحلول مباشرة، و«حل مباشر» تكتب حله في الفقرة التالية
 function pSort(p) {
-  var scope = sortScope(p), stats = gutStats();
-  var h = pageHead('فرز التحديات', 'اختيارك وحدك، وتظهر نتائج الجميع على الشاشة');
-  h += '<section class="card sort-guide"><p><b>س1</b> هل هو تحدٍّ (مشكلة) فعلًا؟ إن لم يكن: <span class="sort-tag s-drop">ليس تحديًا</span></p>' +
-    '<p><b>س2</b> هل حله واضح ومباشر؟ إن كان: <span class="sort-tag s-direct">حل مباشر</span></p>' +
-    '<p>وإلا فهو <span class="sort-tag s-ideas">للعصف</span>. بعد ظهور النتائج يختار مسؤول الورشة التحديات التي تعمل عليها كل مجموعة</p></section>';
-  var counts = { ideas: 0, direct: 0, drop: 0, '': 0 };
+  var scope = sortScope(p), stats = gutStats(), max = Number(st().maxPicks) || 3;
+  var h = pageHead('فرز التحديات', 'قرار المجموعة معًا، ويظهر على الشاشة وجوالات زملائك');
+  h += '<section class="card sort-guide"><p><b>هل حل التحدي واضح ومباشر؟</b> إن كان: <span class="sort-tag s-direct">حل مباشر</span>، وتكتبون حله في الفقرة التالية</p>' +
+    '<p>وإلا فهو <span class="sort-tag s-ideas">للعصف</span>، وتعمل عليه مجموعتكم في الحلول (حتى ' + max + ' تحديات)</p></section>';
+  var counts = { ideas: 0, direct: 0, '': 0 };
   gutRank(scope, stats).forEach(function (r) {
-    var c = r.c, so = mySort(c.id);
+    var c = r.c, so = groupSort(c);
     counts[so]++;
     h += '<article class="ch sort-card s-' + (so || 'none') + '"><header><span class="code">' + esc(c.code || '') + '</span><b>' + esc(c.title) + '</b>' +
-      (c.pick ? '<span class="ok">' + icon('check') + '</span>' : '') + '<span class="score">' + (r.s ? num(r.s.score) : '–') + '</span></header>' +
+      '<span class="score">' + (r.s ? num(r.s.score) : '–') + '</span></header>' +
       (c.question ? '<p class="q">' + esc(c.question) + '</p>' : '') +
-      '<div class="seg">' + ['ideas', 'direct', 'drop'].map(function (k) {
+      '<div class="seg">' + SORT_OPTS.map(function (k) {
         return '<button class="' + (so === k ? 'on s-' + k : '') + '" data-a="sortSet" data-id="' + esc(c.id) + '" data-v="' + k + '">' + SORT[k] + '</button>';
-      }).join('') + '</div>' + (c.pick ? '<small class="muted">اختاره مسؤول الورشة لتعمل عليه ' + esc(groupName(c.pick)) + '</small>' : '') + '</article>';
+      }).join('') + '</div>' + (c.sortByName ? '<small class="muted">آخر تعديل: ' + esc(c.sortByName) + '</small>' : '') + '</article>';
   });
-  if (!scope.length) h += emptyState('لا توجد تحديات في بند مجموعتك');
-  h += '<div class="progress sticky"><span>فرزت ' + (scope.length - counts['']) + ' من ' + scope.length + ' · للعصف ' + counts.ideas + ' · مباشر ' + counts.direct + ' · ليس تحديًا ' + counts.drop + '</span></div>';
+  if (!scope.length) h += emptyState('لا توجد تحديات في بنود مجموعتك');
+  h += '<div class="progress sticky"><span>فُرز ' + (scope.length - counts['']) + ' من ' + scope.length + ' · للعصف ' + counts.ideas + ' من ' + max + ' · حل مباشر ' + counts.direct + '</span></div>';
+  if (counts.direct && isOpen('direct')) h += '<button class="btn wide" data-a="open" data-p="direct">' + icon('edit') + ' اكتبوا الحلول المباشرة</button>';
   return h;
 }
 A.sortSet = function (el) {
-  var cid = el.getAttribute('data-id'), v = el.getAttribute('data-v');
-  if (!chById(cid) || !me.pid) return;
-  write({ op: 'upsert', col: 'gut', keys: ['pid', 'cid'], obj: { pid: me.pid, cid: cid, sort: mySort(cid) === v ? '' : v } });
+  var c = chById(el.getAttribute('data-id')), v = el.getAttribute('data-v'), gid = myGroupId();
+  if (!c || !me.pid || !gid) return;
+  var next = groupSort(c) === v ? '' : v;
+  if (next === 'ideas') {
+    var max = Number(st().maxPicks) || 3;
+    var n = visibleChallenges().filter(function (x) { return x.pick === gid && x.id !== c.id; }).length;
+    if (n >= max) { toast('اخترتم ' + max + ' تحديات للعصف، ألغوا واحدًا أولًا', 'warn'); return; }
+  }
+  write({ op: 'update', col: 'challenges', id: c.id, patch: { sort: next, pick: next === 'ideas' ? gid : '', sortBy: gid, sortByName: pName(me.pid) } });
+};
+
+/* ---------- الحلول المباشرة ---------- */
+
+// تحديات المجموعة التي قررت أنها «حل مباشر»: تكتب حلها بعد الفرز
+function directScope(p) { return sortScope(p).filter(function (c) { return groupSort(c) === 'direct'; }); }
+function pDirect(p) {
+  var list = directScope(p);
+  var h = pageHead('الحلول المباشرة', 'لكل تحدٍّ اخترتموه حلًّا مباشرًا: اكتبوا الحل في سطر أو سطرين');
+  if (!list.length) return h + emptyState('لم تختر مجموعتكم أي تحدٍّ حلًّا مباشرًا') + (isOpen('sort') ? '<button class="btn wide" data-a="open" data-p="sort">إلى فرز التحديات</button>' : '');
+  list.forEach(function (c) {
+    var id = 'dir-' + c.id;
+    h += '<article class="ch' + (c.direct ? ' saved' : '') + '"><header><span class="code">' + esc(c.code || '') + '</span><b>' + esc(c.title) + '</b>' +
+      (c.direct ? '<span class="ok">' + icon('check') + '</span>' : '') + '</header>' +
+      '<textarea id="' + id + '" data-keep rows="2" maxlength="300" placeholder="الحل المباشر…">' + esc(c.direct || '') + '</textarea>' +
+      '<button class="btn small" data-a="saveDirect" data-id="' + esc(c.id) + '">' + (c.direct ? 'حفظ التعديل' : 'حفظ الحل') + '</button></article>';
+  });
+  return h;
+}
+A.saveDirect = function (el) {
+  var cid = el.getAttribute('data-id'), t = val('dir-' + cid);
+  if (!t) { toast('اكتب الحل أولًا', 'warn'); return; }
+  write({ op: 'update', col: 'challenges', id: cid, patch: { direct: t } });
+  toast('حُفظ الحل');
 };
 
 /* ---------- المسابقة ---------- */
@@ -3250,7 +3375,7 @@ function pickedTabs(p, action) {
 A.pickCid = function (el) { ui.cid = el.getAttribute('data-id'); render(); };
 
 function noPicksHTML() {
-  return '<section class="card center"><h3>لم تُعتمد تحديات مجموعتكم بعد</h3><p class="muted">بعد الفرز يختار مسؤول الورشة التحديات التي تعمل عليها مجموعتكم، ثم تظهر هنا.</p>' +
+  return '<section class="card center"><h3>لا تحديات لمجموعتكم بعد</h3><p class="muted">التحديات التي تختارها مجموعتكم «للعصف» في الفرز تظهر هنا تلقائيًا.</p>' +
     (isOpen('gut') ? '<button class="btn" data-a="open" data-p="gut">إلى ترتيب الأولويات</button>' : '') + '</section>';
 }
 
@@ -3334,41 +3459,21 @@ A.adoptIdea = function (el) { write({ op: 'update', col: 'ideas', id: el.getAttr
 
 /* ---------- الحلول ---------- */
 
+// إضافة الحلول: التحدي (تبويب) ونص الحل فقط، ولا تحتاج اعتمادًا. التحديات هي ما اختارته المجموعة للعصف في الفرز
 function solForm(c, sol) {
   var key = sol ? sol.id : 'new-' + c.id;
-  var ideas = ideasOf(c.id).filter(function (i) { return !i._struck || (sol && (sol.ideas || []).indexOf(i.id) >= 0); });
-  var h = '<section class="card form sol-form"><h3>' + (sol ? 'تعديل الحل ح' + solNumber(sol) : 'حل جديد') + '</h3>' +
-    '<label>اسم الحل</label><input id="sn-' + key + '" data-keep maxlength="80" value="' + esc(sol ? sol.name : '') + '">' +
-    '<label>أنشطة التنفيذ</label><textarea id="sa-' + key + '" data-keep rows="3">' + esc(sol ? sol.activities : '') + '</textarea>' +
-    '<label>الناتج الملموس</label><input id="sd-' + key + '" data-keep value="' + esc(sol ? sol.deliverable : '') + '">' +
-    '<label>مؤشر النجاح</label><input id="sk-' + key + '" data-keep value="' + esc(sol ? sol.kpi : '') + '">' +
-    '<label>الإدارة المالكة</label><input id="so-' + key + '" data-keep list="depts" value="' + esc(sol ? sol.owner : '') + '">' +
-    '<datalist id="depts">' + (st().departments || []).concat(themes().map(function (t) { return t.owner; })).filter(function (x, i, a) { return x && a.indexOf(x) === i; }).map(function (d) { return '<option value="' + esc(d) + '">'; }).join('') + '</datalist>';
-  if (ideas.length) {
-    h += '<label>الأفكار المدموجة فيه</label><div class="checks">';
-    ideas.forEach(function (i) {
-      var on = sol && (sol.ideas || []).indexOf(i.id) >= 0;
-      h += '<label class="check"><input type="checkbox" id="si-' + key + '-' + esc(i.id) + '" data-keep' + (on ? ' checked' : '') + '> <b>#' + i._n + '</b> ' + esc(i.text) + '</label>';
-    });
-    h += '</div>';
-  }
-  h += '<div class="row"><button class="btn" data-a="saveSol" data-c="' + esc(c.id) + '" data-k="' + esc(key) + '">' + (sol ? 'حفظ التعديل' : 'إضافة الحل') + '</button>' +
+  return '<section class="card form sol-form"><label>' + (sol ? 'تعديل الحل ' + solNumber(sol) : 'الحل') + '</label>' +
+    '<textarea id="sn-' + key + '" data-keep rows="2" maxlength="200" placeholder="اكتب الحل…">' + esc(sol ? sol.name : '') + '</textarea>' +
+    '<div class="row"><button class="btn" data-a="saveSol" data-c="' + esc(c.id) + '" data-k="' + esc(key) + '">' + (sol ? 'حفظ التعديل' : 'إضافة الحل') + '</button>' +
     (sol ? '<button class="btn ghost" data-a="cancelSol">إلغاء</button>' : '') + '</div></section>';
-  return h;
 }
 
 function solCard(s, actions) {
-  var c = chById(s.cid), ideas = c ? ideasOf(c.id) : [];
-  var nums = (s.ideas || []).map(function (id) { var i = ideas.find(function (x) { return x.id === id; }); return i ? '#' + i._n : ''; }).filter(Boolean);
-  return '<article class="sol"><header><span class="code">ح' + solNumber(s) + '</span><b>' + esc(s.name) + '</b></header>' +
-    (s.activities ? '<p><small>أنشطة التنفيذ</small>' + esc(s.activities) + '</p>' : '') +
-    '<dl>' + (s.deliverable ? '<dt>الناتج</dt><dd>' + esc(s.deliverable) + '</dd>' : '') + (s.kpi ? '<dt>مؤشر النجاح</dt><dd>' + esc(s.kpi) + '</dd>' : '') +
-    (s.owner ? '<dt>الإدارة المالكة</dt><dd>' + esc(s.owner) + '</dd>' : '') + (nums.length ? '<dt>الأفكار</dt><dd>' + nums.join(' ') + '</dd>' : '') + '</dl>' +
-    (actions || '') + '</article>';
+  return '<article class="sol"><header><span class="code">' + solNumber(s) + '</span><b>' + esc(s.name) + '</b></header>' + (actions || '') + '</article>';
 }
 
 function pSolutions(p) {
-  var h = pageHead('الحلول', 'من 3 إلى 5 حلول لكل تحدٍّ، لكل حل أنشطة وناتج ومؤشر');
+  var h = pageHead('الحلول', 'لكل تحدٍّ: اكتبوا حلول مجموعتكم، حلًّا بعد حل');
   var tabs = pickedTabs(p, 'pickCid');
   if (!tabs) return h + noPicksHTML();
   var c = chById(ui.cid), sols = solutionsOf(c.id);
@@ -3377,9 +3482,7 @@ function pSolutions(p) {
     if (ui.editSol === s.id) { h += solForm(c, s); return; }
     h += solCard(s, '<div class="actions"><button class="link" data-a="editSol" data-id="' + esc(s.id) + '">تعديل</button><button class="link danger" data-a="delSol" data-id="' + esc(s.id) + '">حذف</button></div>');
   });
-  if (sols.length < 5 && !ui.editSol) h += solForm(c, null);
-  else if (sols.length >= 5) h += '<p class="muted center">وصلتم إلى 5 حلول، وهو الحد الأعلى</p>';
-  h += gmSection(p, c);
+  if (!ui.editSol) h += solForm(c, null);
   return h;
 }
 A.editSol = function (el) { ui.editSol = el.getAttribute('data-id'); render(); };
@@ -3388,13 +3491,11 @@ A.delSol = function (el) { if (confirm('حذف هذا الحل؟')) write({ op: 
 A.saveSol = function (el) {
   var cid = el.getAttribute('data-c'), key = el.getAttribute('data-k');
   var name = val('sn-' + key);
-  if (!name) { toast('اكتب اسم الحل', 'warn'); return; }
-  var ideas = [];
-  document.querySelectorAll('input[id^="si-' + key + '-"]').forEach(function (cb) { if (cb.checked) ideas.push(cb.id.slice(('si-' + key + '-').length)); });
-  var obj = { name: name, activities: val('sa-' + key), deliverable: val('sd-' + key), kpi: val('sk-' + key), owner: val('so-' + key), ideas: ideas };
-  ['sn-', 'sa-', 'sd-', 'sk-', 'so-'].forEach(function (pre) { setVal(pre + key, ''); });
-  document.querySelectorAll('input[id^="si-' + key + '-"]').forEach(function (cb) { cb.checked = false; });
+  if (!name) { toast('اكتب الحل', 'warn'); return; }
+  var obj = { name: name };
+  setVal('sn-' + key, '');
   if (key.indexOf('new-') === 0) {
+    obj.ideas = [];
     obj.cid = cid; obj.group = myGroupId(); obj.by = me.pid;
     write({ op: 'add', col: 'solutions', obj: obj });
   } else {
@@ -3447,13 +3548,13 @@ function pScoring(p) {
   sols.forEach(function (s) {
     var m = mySol(s.id), body = '';
     SOL.forEach(function (crit) { body += ratingRow('solRate', crit, m[crit.k], 3, ' data-s="' + esc(s.id) + '"'); });
-    h += '<article class="ch rate-card' + (m.saved ? ' saved' : '') + '"><header><span class="code">ح' + solNumber(s) + '</span><b>' + esc(s.name) + '</b>' +
+    h += '<article class="ch rate-card' + (m.saved ? ' saved' : '') + '"><header><span class="code">' +solNumber(s) + '</span><b>' + esc(s.name) + '</b>' +
       (m.saved ? '<span class="ok">' + icon('check') + '</span>' : '') + '</header>' + body + '</article>';
   });
   var ranked = solRank(c.id);
   h += '<section class="card results"><h3>الترتيب (من 6 إلى 18)</h3><ol class="rank">';
   ranked.forEach(function (r) {
-    h += '<li class="' + (r.top ? 'picked' : '') + '"><div class="rk-h"><span class="code">ح' + r.n + '</span><b>' + esc(r.s.name) + '</b>' + (r.top ? '<span class="ok">' + icon('check') + ' يُختار</span>' : '') + '</div>' +
+    h += '<li class="' + (r.top ? 'picked' : '') + '"><div class="rk-h"><span class="code">' +r.n + '</span><b>' + esc(r.s.name) + '</b>' + (r.top ? '<span class="ok">' + icon('check') + ' يُختار</span>' : '') + '</div>' +
       '<div class="rk-b">' + bar(r.st ? (r.st.total - 6) / 12 : 0) + '<span class="score">' + (r.st ? num(r.st.total) : '–') + '</span><small class="muted">' + (r.st ? cnt(r.st.n, 'rater') : '') + '</small></div></li>';
   });
   return h + '</ol></section>';
@@ -3549,9 +3650,12 @@ function screenHTML() {
     welcome: scrWelcome, agenda: scrJourney, timer: scrTimer, 'break': scrBreak, logo: scrLogo, words: scrWords,
     challenges: scrChallenges, gut: scrGut, quiz: scrQuiz, ideas: scrIdeas, solutions: scrSolutions, scores: scrScores,
     market: scrMarket, gm: scrGm, summary: scrSummary, goal: scrGoal, journey: scrJourney, defs: scrDefs,
-    method: scrMethod, sort: scrSort, prompts: scrPrompts, round: scrRound, day: scrDay, groups: scrGroups
+    method: scrMethod, sort: scrSort, prompts: scrPrompts, round: scrRound, day: scrDay, groups: scrGroups, title: scrTitleSlide
   }[mode] || scrWelcome;
-  var bare = mode === 'welcome' || mode === 'logo' || mode === 'break' || mode === 'timer' || mode === 'goal';
+  var bare = mode === 'welcome' || mode === 'logo' || mode === 'break' || mode === 'timer' || mode === 'goal' || mode === 'title';
+  // نافذة كبيرة فوق الشريحة يفتحها المقدّم من أيقونة على الشاشة نفسها (المصفوفة أثناء التقييم، والأسئلة أثناء الجولات)
+  var ovKind = mode === 'gut' ? 'matrix' : mode === 'round' ? 'prompts' : '';
+  if (ui.scrOv && ui.scrOv !== ovKind) ui.scrOv = '';
   var ts = timerState();
   var h = '<div class="scr scr-' + mode + '">';
   if (!bare) {
@@ -3560,8 +3664,27 @@ function screenHTML() {
   }
   h += '<main class="scr-body">' + fn() + '</main>';
   if (!bare) h += scrFoot();
+  if (ovKind) {
+    h += '<button class="scr-ovbtn' + (ui.scrOv ? ' on' : '') + '" data-a="scrOv" data-k="' + ovKind + '">' + icon(ovKind === 'matrix' ? 'sliders' : 'bulb') +
+      '<span>' + (ui.scrOv ? 'إغلاق' : ovKind === 'matrix' ? 'المصفوفة' : 'أسئلة توليد الأفكار') + '</span></button>';
+    if (ui.scrOv) h += '<div class="scr-ov" data-a="scrOv" data-k="' + ovKind + '"><div class="scr-ov-in"><h2>' + (ovKind === 'matrix' ? 'مصفوفة تقييم التحديات' : 'أسئلة توليد الأفكار') + '</h2>' +
+      (ovKind === 'matrix' ? methodTable(false) : promptsGrid()) + '</div></div>';
+  }
   if (st().showQr && mode !== 'welcome') h += qrOverlay();
   return h + '</div>';
+}
+A.scrOv = function (el, e) {
+  if (e && e.target.closest('.scr-ov-in') && !e.target.closest('.scr-ovbtn')) return;
+  ui.scrOv = ui.scrOv ? '' : el.getAttribute('data-k');
+  render(true);
+};
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && ui.scrOv) { ui.scrOv = ''; render(true); } });
+
+// شريحة عنوان: اسم الفقرة الحالية بخط كبير
+function scrTitleSlide() {
+  var ag = currentAgenda(), t = (st().screen || {}).param || (ag.item ? ag.item.title : '');
+  return '<div class="title-s">' + mark({ cls: 'mk-anim title-mark', dark: true }) + '<h1>' + esc(t) + '</h1>' +
+    '<img class="wel-logo" src="' + LOGO_DARK + '" alt="متقن"></div>';
 }
 
 function joinQr() {
@@ -3579,6 +3702,7 @@ function scrTitle(mode) {
   var m = SCREEN_MODES.find(function (x) { return x[0] === mode; });
   var p = (st().screen || {}).param;
   if ((mode === 'gut' || mode === 'sort') && p) return m[1] + ': ' + themeById(p).name;
+  if (mode === 'challenges' && shownTheme()) return 'عرض التحديات وإضافتها';
   if (mode === 'method') return p === 'sol' ? 'آلية تقييم الحلول' : p === 'gutx' ? 'آلية تقييم التحديات' : 'مصفوفة تقييم التحديات';
   if (mode === 'groups') return 'توزيع المجموعات';
   if (mode === 'round') return 'جولة الأفكار ' + (p || 1) + ' من ' + (Number(st().rounds) || 3);
@@ -3648,11 +3772,19 @@ function scrWords() {
     cloudHTML(list, 'big') + '<p class="count">' + cnt(S.words.length, 'word') + ' من ' + cnt(S.participants.length, 'person') + '</p></div>';
 }
 
+// التحديات: كل البنود معًا، أو بند واحد بخط كبير في فقرة عرضه وإضافة تحدياته
 function scrChallenges() {
+  var one = shownTheme();
+  if (one) {
+    var t1 = themeById(one), l1 = challengesOfTheme(one), a1 = l1.filter(function (c) { return c.isNew; }).length;
+    return '<div class="ch-one"><header><b>' + esc(t1.name) + '</b><span class="cnt">' + l1.length + '</span>' + (a1 ? '<small>+' + a1 + ' من الورشة</small>' : '') + '</header>' +
+      '<ul class="' + (l1.length > 8 ? 'two' : '') + '">' + l1.map(function (c) { return '<li class="' + (c.isNew ? 'new' : '') + '"><span class="code">' + esc(c.code || '') + '</span>' + esc(c.title) + '</li>'; }).join('') + '</ul>' +
+      '<p class="ch-one-how">' + icon('phone') + ' تحدٍّ ناقص؟ أضفه من جوالك الآن</p></div>';
+  }
   var h = '<div class="cols cols-' + themes().length + '">';
   themes().forEach(function (t) {
     var list = challengesOfTheme(t.id), added = list.filter(function (c) { return c.isNew; }).length;
-    h += '<section class="col"><header><b>' + esc(t.name) + '</b><small>' + esc(t.owner || '') + '</small><span class="cnt">' + list.length + '</span></header><ul>';
+    h += '<section class="col"><header><b>' + esc(t.name) + '</b><span class="cnt">' + list.length + '</span></header><ul>';
     list.forEach(function (c) { h += '<li class="' + (c.isNew ? 'new' : '') + '"><span class="code">' + esc(c.code || '') + '</span>' + esc(c.title) + '</li>'; });
     h += '</ul>' + (added ? '<footer>+' + added + ' من الورشة</footer>' : '') + '</section>';
   });
@@ -3676,7 +3808,7 @@ function scrGut() {
     });
     h += '</ol></section>';
   });
-  return h + '</div><p class="legend">المجموع ' + (st().gutMode === 'weighted' ? 'موزون من 5' : '= الخطورة × التفاقم × موقع السبب (من 125)') + ' · ' + icon('check') + ' معتمد لمجموعة</p>';
+  return h + '</div>';
 }
 
 function scrQuiz() {
@@ -3742,7 +3874,7 @@ function scrSolutions() {
     picked.forEach(function (c) {
       h += '<div class="sc"><div class="ic-t"><span class="code">' + esc(c.code || '') + '</span>' + esc(c.title) + '</div><ul>';
       solRank(c.id).forEach(function (r) {
-        h += '<li class="' + (r.top ? 'top' : '') + '"><span class="code">ح' + r.n + '</span><span class="nm">' + esc(r.s.name) + '</span>' +
+        h += '<li class="' + (r.top ? 'top' : '') + '"><span class="code">' +r.n + '</span><span class="nm">' + esc(r.s.name) + '</span>' +
           (r.s.owner ? '<small>' + esc(r.s.owner) + '</small>' : '') + (showMarket ? '<span class="pts">' + (totals[r.s.id] || 0) + '</span>' : '') + '</li>';
       });
       h += '</ul></div>';
@@ -3762,12 +3894,12 @@ function scrScores() {
     var ranked = solRank(x.c.id);
     if (!ranked.length) h += '<li class="unrated"><span class="muted-s">لا حلول بعد</span></li>';
     ranked.forEach(function (r) {
-      h += '<li class="' + (r.top ? 'picked' : '') + (r.st ? '' : ' unrated') + '"><span class="pos">' + (r.rank || '') + '</span><div class="sr-m"><div class="sr-t"><span class="code">ح' + r.n + '</span>' + esc(r.s.name) +
+      h += '<li class="' + (r.top ? 'picked' : '') + (r.st ? '' : ' unrated') + '"><span class="pos">' + (r.rank || '') + '</span><div class="sr-m"><div class="sr-t"><span class="code">' +r.n + '</span>' + esc(r.s.name) +
         (r.top ? ' <span class="okc">' + icon('check') + '</span>' : '') + '</div>' + bar(r.st ? (r.st.total - 6) / 12 : 0, 'sbar') + '</div><span class="sv">' + (r.st ? num(r.st.total) : '') + '</span></li>';
     });
     h += '</ol></section>';
   });
-  return h + '</div><p class="legend">المجموع = (الأثر × 2) + القدرة + الكلفة + الزمن + الاستقلالية (من 6 إلى 18) · ' + icon('check') + ' من أعلى 3</p>';
+  return h + '</div>';
 }
 
 function scrMarket() {
@@ -3810,7 +3942,7 @@ function scrSummary() {
     var top = solRank(x.c.id).filter(function (r) { return r.top; });
     if (!top.length) top = solRank(x.c.id).slice(0, 3);
     h += '<section class="col"><header><b>' + esc(x.c.code + ' · ' + x.c.title) + '</b><small>' + esc(x.g.name) + '</small></header><ul class="sum-l">' +
-      (top.length ? top.map(function (r) { return '<li><span class="code">ح' + r.n + '</span><b>' + esc(r.s.name) + '</b>' + (r.s.owner ? '<small>' + esc(r.s.owner) + '</small>' : '') + '</li>'; }).join('') : '<li class="muted-s">—</li>') +
+      (top.length ? top.map(function (r) { return '<li><span class="code">' +r.n + '</span><b>' + esc(r.s.name) + '</b>' + (r.s.owner ? '<small>' + esc(r.s.owner) + '</small>' : '') + '</li>'; }).join('') : '<li class="muted-s">—</li>') +
       '</ul></section>';
   });
   return h + '</div>';
@@ -3864,66 +3996,51 @@ function scrMatrixIntro() {
   var h = '<div class="mx"><section class="mx-about"><b>نبذة عن المنهجية</b>' +
     '<p>تقوم هذه المصفوفة على منهجية GUT لترتيب المشكلات بحسب أولويتها، وهي من وضع خبيري حل المشكلات تشارلز كيبنر وبنجامين تريغو، وتُستعمل كثيرًا في إدارة الجودة والتخطيط. ومعاييرها الأصلية: الخطورة، والإلحاح، والاتجاه.</p>' +
     '<p>طوّرنا المصفوفة لتناسب ورشتنا: أبقينا الخطورة وربطناها بمؤشرات أداء متقن، وأبقينا معيار الاتجاه باسم «التفاقم» ليسأل ماذا يحدث للتحدي إن لم نعالجه. واستبدلنا الإلحاح بمعيار «موقع السبب»، لأن الإلحاح يتداخل مع التفاقم، ولأن مخرج الورشة حلول تُسلَّم لإدارات متقن، فيلزم أن نعرف هل السبب بيدنا.</p></section>' +
-    '<p class="mx-lead">نقيّم كل تحدٍّ بثلاثة معايير، ونعطي كل معيار درجة من 1 إلى 5</p><div class="mx-cards">';
-  GUT.forEach(function (c, i) {
-    h += '<article><header><span class="mx-n">' + (i + 1) + '</span><b>' + esc(c.name) + '</b></header><p>' + esc(c.q) + '</p>' +
-      '<div class="mx-scale"><div><i>1</i><span>' + esc(c.levels[0]) + '</span></div><div class="hi"><i>5</i><span>' + esc(c.levels[4]) + '</span></div></div></article>';
+    '<p class="mx-lead">نقيّم كل تحدٍّ بثلاثة معايير</p><div class="mx-cards">';
+  GUT.forEach(function (c) {
+    h += '<article><header><b>' + esc(c.name) + '</b></header><p>' + esc(c.q) + '</p></article>';
   });
-  h += '</div><div class="mx-f">' + GUT.map(function (c) { return '<span>' + esc(c.name) + '</span>'; }).join('<i>' + (w ? '+' : '×') + '</i>') +
-    '<i>=</i><b>الأولوية</b><small>' + (w ? 'مجموع موزون من 5' : 'من 1 إلى 125') + '</small></div>';
-  h += '<div class="mx-bands"><span>' + bandChip('high') + (w ? ' 4 فأكثر' : ' 64 فأكثر') + '</span><span>' + bandChip('mid') + (w ? ' من 3 إلى أقل من 4' : ' من 27 إلى 63') + '</span>' +
-    '<span>' + bandChip('low') + (w ? ' أقل من 3' : ' أقل من 27') + '</span></div>';
-  return h + '<p class="mx-how">كل مشارك يقيّم تحديات موضوع مجموعته من جواله، ثم يظهر الترتيب على الشاشة</p></div>';
+  return h + '</div></div>';
 }
 
 // آلية التقييم: جدول المعايير ودرجاتها كما في ملف الورشة
 function scrMethod() {
   if ((st().screen || {}).param === 'gutx') return scrMatrixIntro();
-  var sol = (st().screen || {}).param === 'sol', list = sol ? SOL : GUT, levels = sol ? 3 : 5;
-  var h = '<div class="method"><table><thead><tr><th>المعيار</th>';
+  return '<div class="method">' + methodTable((st().screen || {}).param === 'sol') + '</div>';
+}
+// جدول المعايير ودرجاتها فقط، بلا نص أسفله
+function methodTable(sol) {
+  var list = sol ? SOL : GUT, levels = sol ? 3 : 5;
+  var h = '<table><thead><tr><th>المعيار</th>';
   for (var i = 1; i <= levels; i++) h += '<th>' + i + '</th>';
   h += '</tr></thead><tbody>';
   list.forEach(function (c) {
     h += '<tr><th><b>' + esc(c.name) + (c.w > 1 ? ' <i>×' + c.w + '</i>' : '') + '</b><small>' + esc(c.q) + '</small></th>' +
       c.levels.map(function (l) { return '<td>' + esc(l) + '</td>'; }).join('') + '</tr>';
   });
-  h += '</tbody></table><ul class="method-notes">';
-  if (sol) {
-    h += '<li><b>المجموع</b> = (الأثر × 2) + القدرة + الكلفة + الزمن + الاستقلالية، من 6 إلى 18</li>' +
-      '<li>يُختار أعلى 3 حلول لكل تحدٍّ، وعند التعادل يتقدّم الأعلى في الأثر ثم في زمن ظهور النتيجة</li>' +
-      '<li>كل مشارك يقيّم حلول مجموعته من جواله</li>';
-  } else {
-    h += '<li><b>المجموع</b> = ' + (st().gutMode === 'weighted' ? 'متوسط موزون من 5' : 'الخطورة × التفاقم × موقع السبب، من 1 إلى 125') + '</li>' +
-      '<li>' + (st().gutMode === 'weighted' ? 'عالية 4 فأكثر · متوسطة 3 فأكثر' : 'عالية 64 فأكثر · متوسطة 27 فأكثر · منخفضة أقل من 27') + '، وعند التعادل تتقدّم الخطورة ثم التفاقم</li>' +
-      '<li>كل مشارك يقيّم تحديات بند مجموعته من جواله</li>';
-  }
-  return h + '</ul></div>';
+  return h + '</tbody></table>';
 }
 
-// نتائج الفرز الفردي: لكل تحدٍّ عدد من اختاره للعصف أو حلًّا مباشرًا أو ليس تحديًا، مرتبة بأصوات العصف،
-// وما يعتمده مسؤول الورشة للعمل عليه يظهر بعلامة صح
+// نتائج الفرز الجماعي: تحديات كل بند مرتبة من الأعلى تقييمًا إلى الأقل، وعلى كل تحدٍّ قرار مجموعته
+// (للعصف أو حل مباشر)، ومع الحل المباشر نصه إن كُتب
 function scrSort() {
-  var param = (st().screen || {}).param, stats = gutStats(), votes = sortVotes();
+  var param = (st().screen || {}).param, stats = gutStats();
   var list = param ? [themeById(param)] : themes();
   var most = Math.max.apply(null, list.map(function (t) { return challengesOfTheme(t.id).length; }).concat([0]));
   var h = '<div class="cols cols-' + list.length + (param ? ' single' : '') + (!param && most > 12 ? ' dense' : '') + '">';
   list.forEach(function (t) {
-    var rows = gutRank(challengesOfTheme(t.id), stats).map(function (r) { return { c: r.c, v: votes[r.c.id] || { ideas: 0, direct: 0, drop: 0, n: 0 } }; });
-    rows.sort(function (a, b) { return b.v.ideas - a.v.ideas; });
-    var voters = {};
-    S.gut.forEach(function (r) { if (r.sort && rows.some(function (x) { return x.c.id === r.cid; })) voters[r.pid] = 1; });
-    h += '<section class="col"><header><b>' + esc(t.name) + '</b><small>فرزه ' + cnt(Object.keys(voters).length, 'person') + '</small></header><ol class="svote">';
-    rows.forEach(function (x) {
-      var top = x.c.pick ? 'ideas' : voteTop(x.v);
-      h += '<li class="' + (x.c.pick ? 'picked ' : '') + (top ? 'top-' + top : 'none') + '"><span class="code">' + esc(x.c.code || '') + '</span>' +
-        '<span class="tt">' + esc(x.c.title) + '</span>' + (x.c.pick ? '<span class="okc">' + icon('check') + '</span>' : '') +
-        '<span class="vc"><i class="v-ideas' + (x.v.ideas ? '' : ' z') + '">' + x.v.ideas + '</i><i class="v-direct' + (x.v.direct ? '' : ' z') + '">' + x.v.direct + '</i>' +
-        '<i class="v-drop' + (x.v.drop ? '' : ' z') + '">' + x.v.drop + '</i></span></li>';
+    var ranked = gutRank(challengesOfTheme(t.id), stats);
+    var done = ranked.filter(function (r) { return groupSort(r.c); }).length;
+    h += '<section class="col"><header><b>' + esc(t.name) + '</b><small>فُرز ' + done + ' من ' + ranked.length + '</small></header><ol class="sdec">';
+    ranked.forEach(function (r) {
+      var so = groupSort(r.c);
+      h += '<li class="' + (so ? 'd-' + so : 'none') + '"><span class="code">' + esc(r.c.code || '') + '</span>' +
+        '<span class="tt">' + esc(r.c.title) + (so === 'direct' && r.c.direct ? '<small class="dsol">' + esc(r.c.direct) + '</small>' : '') + '</span>' +
+        '<span class="sv">' + (r.s ? num(r.s.score) : '') + '</span>' + (so ? '<span class="sort-tag s-' + so + '">' + SORT[so] + '</span>' : '') + '</li>';
     });
     h += '</ol></section>';
   });
-  return h + '</div><p class="legend"><span class="lg v-ideas"></span>للعصف <span class="lg v-direct"></span>حل مباشر <span class="lg v-drop"></span>ليس تحديًا · ' +
-    icon('check') + ' اختاره مسؤول الورشة للعمل عليه</p>';
+  return h + '</div>';
 }
 
 function promptCard() {
@@ -3932,10 +4049,13 @@ function promptCard() {
   return '<div class="prm-now" data-prompt="' + esc(pn[0] + pn[1]) + '"><small>' + esc(pn[0]) + '</small><b>' + esc(pn[1]) + '</b></div>';
 }
 
-function scrPrompts() {
-  return '<div class="prm">' + promptCard() + '<div class="prm-grid">' + prompts().map(function (x) {
+function promptsGrid() {
+  return '<div class="prm-grid">' + prompts().map(function (x) {
     return '<div><small>' + esc(x[0]) + '</small><span>' + esc(x[1]) + '</span></div>';
-  }).join('') + '</div></div>';
+  }).join('') + '</div>';
+}
+function scrPrompts() {
+  return '<div class="prm">' + promptCard() + promptsGrid() + '</div>';
 }
 
 function scrRound() {
