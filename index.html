@@ -827,6 +827,18 @@ body.is-local .a-head { border-bottom: 3px solid #f1c46a; }
   background: rgba(2, 40, 38, .75); color: var(--cream); border-radius: 999px; padding: .4em 1em; font: inherit; font-size: .8em; cursor: pointer; opacity: .55; transition: opacity .2s; }
 .scr-ovbtn:hover, .scr-ovbtn.on { opacity: 1; }
 .scr-ovbtn .ic { width: 1.2em; height: 1.2em; }
+.scr-nav { position: absolute; left: 50%; bottom: 2.4em; transform: translateX(-50%); z-index: 26; display: flex; gap: .6em; opacity: 0; transition: opacity .2s; }
+.scr:hover .scr-nav { opacity: .55; }
+.scr-nav:hover { opacity: 1 !important; }
+.scr-nav button { width: 2.6em; height: 2.6em; border-radius: 50%; border: 1px solid rgba(245, 241, 230, .3); background: rgba(2, 43, 41, .85); color: #F5F1E6; display: grid; place-items: center; cursor: pointer; }
+.scr-nav .ic { width: 1.3em; height: 1.3em; }
+.scr-pin { position: absolute; inset: 0; z-index: 40; background: rgba(2, 43, 41, .92); display: grid; place-items: center; }
+.scr-pin-in { background: #035652; border: 1px solid rgba(245, 241, 230, .2); border-radius: 1em; padding: 1.6em 2em; display: grid; gap: .9em; min-width: 18em; text-align: center; }
+.scr-pin-in h2 { margin: 0; font-size: 1.1em; color: #F5F1E6; }
+.scr-pin-in input { font: inherit; font-size: 1.2em; padding: .5em .7em; border-radius: .5em; border: 1px solid rgba(245, 241, 230, .3); text-align: center; }
+.scr-pin-in .row { display: flex; gap: .6em; justify-content: center; }
+.scr-pin-in .btn:not(.ghost) { background: #4BB975; color: #022b29; }
+.scr-pin-in .btn.ghost { background: transparent; color: #F5F1E6; border: 1px solid rgba(245, 241, 230, .35); }
 .scr-ov { position: absolute; inset: 0; z-index: 22; background: #022b29; display: flex; padding: 2.2em 2.4em 4em; animation: fadeUp .25s ease both; cursor: pointer; }
 .scr-ov-in { flex: 1; min-height: 0; display: flex; flex-direction: column; cursor: default; }
 .scr-ov-in h2 { margin: 0 0 .6em; font-size: 1.6em; color: var(--green); }
@@ -2298,6 +2310,8 @@ var ICONS = {
   coins: '<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/>',
   inbox: '<path d="M4 13h4l2 3h4l2-3h4"/><path d="M5.5 5h13L21 13v6H3v-6z"/>',
   back: '<path d="m9 6 6 6-6 6"/>',
+  chevL: '<path d="m15 6-6 6 6 6"/>',
+  chevR: '<path d="m9 6 6 6-6 6"/>',
   trash: '<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
   edit: '<path d="M4 20h4L19 9l-4-4L4 16z"/>',
   up: '<path d="M7 11V20M7 11l-3 3M7 11l3 3"/><path d="M17 4v9"/>',
@@ -2516,7 +2530,7 @@ function start() {
     VIEW = v === 'screen' || v === 'admin' ? v : 'participant';
     document.body.className = 'v-' + VIEW + (MODE === 'local' ? ' is-local' : '');
     me.pid = storageGet('natqen_pid');
-    adminPin = VIEW === 'admin' ? sessionGet('natqen_pin') : '';
+    adminPin = VIEW === 'admin' ? sessionGet('natqen_pin') : VIEW === 'screen' ? (function () { try { return localStorage.getItem('natqen_scr_pin') || ''; } catch (e) { return ''; } })() : '';
     render();
     refresh();
     var every = VIEW === 'screen' ? 2500 : VIEW === 'admin' ? 3000 : 4000;
@@ -3671,6 +3685,7 @@ function screenHTML() {
       (ovKind === 'matrix' ? methodTable(false) : promptsGrid()) + '</div></div>';
   }
   if (st().showQr && mode !== 'welcome') h += qrOverlay();
+  h += scrNavHTML();
   return h + '</div>';
 }
 A.scrOv = function (el, e) {
@@ -3679,6 +3694,52 @@ A.scrOv = function (el, e) {
   render(true);
 };
 document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && ui.scrOv) { ui.scrOv = ''; render(true); } });
+
+/* التنقل بين فقرات الجدول من شاشة العرض نفسها: الأسهم أو البوينتر (PageDown/PageUp) أو أزرار تظهر عند تمرير الفأرة.
+   يغيّر الشريحة والمؤقت والجوال معًا كزر «التالي» في لوحة التحكم، ويطلب الرقم السري مرة واحدة على هذا الجهاز. */
+var SCR_NEXT = { PageDown: 1, ArrowLeft: 1, ArrowDown: 1, ' ': 1, Spacebar: 1 };
+var SCR_PREV = { PageUp: 1, ArrowRight: 1, ArrowUp: 1 };
+var scrPendingStep = 0, scrStepAt = 0;
+function scrNavHTML() {
+  var h = '<div class="scr-nav"><button data-a="scrStep" data-d="-1" title="السابق">' + icon('chevR') + '</button>' +
+    '<button data-a="scrStep" data-d="1" title="التالي">' + icon('chevL') + '</button></div>';
+  if (ui.scrPin) h += '<div class="scr-pin"><div class="scr-pin-in"><h2>الرقم السري للتحكم من الشاشة</h2>' +
+    '<input id="scr-pin-in" type="password" inputmode="numeric" data-enter="scrPinOk" autocomplete="off">' +
+    '<div class="row"><button class="btn" data-a="scrPinOk">دخول</button><button class="btn ghost" data-a="scrPinNo">إلغاء</button></div></div></div>';
+  return h;
+}
+function scrStep(d) {
+  if (!adminPin) { scrPendingStep = d; ui.scrPin = true; render(true); setTimeout(function () { var x = document.getElementById('scr-pin-in'); if (x) x.focus(); }, 50); return; }
+  var now = Date.now();
+  if (now - scrStepAt < 400) return; // ضغطة مزدوجة من البوينتر
+  scrStepAt = now;
+  var i = (Number(st().agendaIndex) || 0) + d;
+  if (i < 0 || i >= (st().agenda || []).length) return;
+  ui.scrOv = '';
+  runAgenda(i, true);
+}
+A.scrStep = function (el) { scrStep(Number(el.getAttribute('data-d'))); };
+A.scrPinOk = function () {
+  var pin = val('scr-pin-in');
+  if (!pin) return;
+  call({ op: 'checkPin', pin: pin }).then(function (r) {
+    if (r && r.ok) {
+      adminPin = pin; try { localStorage.setItem('natqen_scr_pin', pin); } catch (e) {}
+      ui.scrPin = false; if (document.activeElement) document.activeElement.blur(); render(true);
+      var d = scrPendingStep; scrPendingStep = 0; if (d) scrStep(d);
+    } else toast('الرقم السري غير صحيح', 'error');
+  }, function (e) { toast(errMsg(e), 'error'); });
+};
+A.scrPinNo = function () { ui.scrPin = false; scrPendingStep = 0; render(true); };
+document.addEventListener('keydown', function (e) {
+  if (VIEW !== 'screen' || e.ctrlKey || e.altKey || e.metaKey) return;
+  var ae = document.activeElement;
+  if (ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)) { if (e.key === 'Escape' && ui.scrPin) A.scrPinNo(); return; }
+  var d = SCR_NEXT[e.key] ? 1 : SCR_PREV[e.key] ? -1 : 0;
+  if (!d) return;
+  e.preventDefault();
+  scrStep(d);
+});
 
 // شريحة عنوان: اسم الفقرة الحالية بخط كبير
 function scrTitleSlide() {
@@ -4185,13 +4246,13 @@ function agendaPanel() {
 }
 function scrTitleShort(m) { var x = SCREEN_MODES.find(function (s) { return s[0] === m; }); return x ? x[1] : (m || '—'); }
 CH.autoTimer = function (el) { ui.autoTimer = el.checked; };
-function runAgenda(i) {
+function runAgenda(i, forceAuto) {
   var it = (st().agenda || [])[i];
   if (!it) return;
   var p = { agendaIndex: i };
   (it.acts || []).forEach(function (a) { p['open.' + a] = true; });
   if (it.act) p.current = it.act;
-  if (ui.autoTimer) {
+  if (ui.autoTimer || forceAuto) {
     p.screen = { mode: it.screen || 'journey', param: it.param || '' };
     p.timer = it.dur ? { label: it.title, durationMs: it.dur * 60000, endAt: '__NOW__+' + it.dur * 60000, remaining: 0, running: true }
       : { label: '', durationMs: 0, endAt: 0, remaining: 0, running: false };
