@@ -733,6 +733,10 @@ body.is-local .a-head { border-bottom: 3px solid #f1c46a; }
 
 /* شرح مصفوفة تقييم التحديات */
 .mx { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 1.1em; }
+.mx-about { background: rgba(245, 241, 230, .06); border-inline-start: .25em solid var(--green); border-radius: .8em; padding: .8em 1.2em; font-size: .9em; line-height: 1.65; }
+.mx-about b { display: block; color: var(--green); font-size: 1.05em; margin-bottom: .25em; }
+.mx-about p { margin: 0 0 .3em; opacity: .92; }
+.mx-about p:last-child { margin: 0; }
 .mx-lead { margin: 0; text-align: center; font-size: 1.25em; }
 .mx-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1em; }
 .mx-cards article { background: rgba(245, 241, 230, .06); border: 1px solid rgba(245, 241, 230, .12); border-radius: 1.1em; padding: 1em 1.2em; display: flex; flex-direction: column; gap: .6em; }
@@ -926,6 +930,7 @@ window.NATQEN_SEED = {
     { id: 'c_b10', code: 'ب10', theme: 'ben', order: 10, title: 'تشابه الإعلانات لكل البرامج', statement: 'إعلانات البرامج متشابهة في شكلها ورسالتها، فلا يميز الطالب بين برنامج وآخر، ولا يعرف أيها يناسبه.', question: 'كيف نجعل لكل برنامج إعلانًا يبرز ما يميزه ولمن هو؟' },
     { id: 'c_b11', code: 'ب11', theme: 'ben', order: 11, title: 'غياب الحملات الترويجية والتسويقية', statement: 'نعلن عن كل فعالية وحدها، ولا حملات مخطط لها قبل الموسم تبني الاهتمام وتجمع التسجيل.', question: 'كيف نخطط حملة ترويجية لكل موسم دراسي؟' },
     { id: 'c_b12', code: 'ب12', theme: 'ben', order: 12, title: 'الطلاب لا يعرفون متقن', statement: 'لا يوجد تعريف مناسب للطلاب بمتقن وبرامجه، فيصلهم اسم البرنامج دون أن يعرفوا من وراءه وما الذي يقدمه.', question: 'كيف نعرّف الطالب بمتقن وبرامجه قبل أن ندعوه لفعالية؟' },
+    { id: 'c_b13', code: 'ب13', theme: 'ben', order: 13, title: 'استخدام الموقع للتحضير وإصدار الشهادة', statement: '', question: '' },
 
     { id: 'c_n1', code: 'ن1', theme: 'prod', order: 1, title: 'عدم وضوح ماذا بعد البرنامج', statement: 'تنتهي علاقتنا بالمستفيد بنهاية البرنامج، ولا مسار ينقله إلى البرنامج التالي.', question: 'كيف نبني رحلة تنقل المستفيد من برنامج إلى آخر؟' },
     { id: 'c_n2', code: 'ن2', theme: 'prod', order: 2, title: 'عدم وضوح رحلة طالب متقن الجامعي مع المنتجات', statement: '', question: '' },
@@ -3856,7 +3861,10 @@ function scrDefs() {
 // شرح مصفوفة تقييم التحديات قبل عرضها: المعايير الثلاثة وطرفا كل معيار، وطريقة الحساب ودرجات الأولوية
 function scrMatrixIntro() {
   var w = st().gutMode === 'weighted';
-  var h = '<div class="mx"><p class="mx-lead">نقيّم كل تحدٍّ بثلاثة معايير، ونعطي كل معيار درجة من 1 إلى 5</p><div class="mx-cards">';
+  var h = '<div class="mx"><section class="mx-about"><b>نبذة عن المنهجية</b>' +
+    '<p>تقوم هذه المصفوفة على منهجية GUT لترتيب المشكلات بحسب أولويتها، وهي من وضع خبيري حل المشكلات تشارلز كيبنر وبنجامين تريغو، وتُستعمل كثيرًا في إدارة الجودة والتخطيط. ومعاييرها الأصلية: الخطورة، والإلحاح، والاتجاه.</p>' +
+    '<p>طوّرنا المصفوفة لتناسب ورشتنا: أبقينا الخطورة وربطناها بمؤشرات أداء متقن، وأبقينا معيار الاتجاه باسم «التفاقم» ليسأل ماذا يحدث للتحدي إن لم نعالجه. واستبدلنا الإلحاح بمعيار «موقع السبب»، لأن الإلحاح يتداخل مع التفاقم، ولأن مخرج الورشة حلول تُسلَّم لإدارات متقن، فيلزم أن نعرف هل السبب بيدنا.</p></section>' +
+    '<p class="mx-lead">نقيّم كل تحدٍّ بثلاثة معايير، ونعطي كل معيار درجة من 1 إلى 5</p><div class="mx-cards">';
   GUT.forEach(function (c, i) {
     h += '<article><header><span class="mx-n">' + (i + 1) + '</span><b>' + esc(c.name) + '</b></header><p>' + esc(c.q) + '</p>' +
       '<div class="mx-scale"><div><i>1</i><span>' + esc(c.levels[0]) + '</span></div><div class="hi"><i>5</i><span>' + esc(c.levels[4]) + '</span></div></div></article>';
